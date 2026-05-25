@@ -1,0 +1,29 @@
+version: '3.8'
+
+# ============================================================
+# docker-compose.yml
+# Khởi động SQL Server 2022 trong container Docker
+# ============================================================
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest   # Image SQL Server 2022 từ Microsoft
+    container_name: sqlserver_sales                       # Tên container dễ nhớ
+    environment:
+      SA_PASSWORD: "StrongPass123!"       # Mật khẩu SA (System Admin) - phải đủ mạnh
+      ACCEPT_EULA: "Y"                    # Chấp nhận điều khoản sử dụng Microsoft
+      MSSQL_PID: "Developer"             # Dùng bản Developer (miễn phí)
+    ports:
+      - "1433:1433"                       # Map cổng 1433 container → 1433 máy host
+    volumes:
+      - sqlserver_data:/var/opt/mssql    # Lưu dữ liệu vào volume để không mất khi restart
+    restart: unless-stopped              # Tự khởi động lại trừ khi tắt thủ công
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'StrongPass123!' -Q 'SELECT 1' -No || exit 1"]
+      interval: 30s     # Kiểm tra mỗi 30 giây
+      timeout: 10s      # Timeout sau 10 giây
+      retries: 5        # Thử lại 5 lần trước khi báo lỗi
+
+volumes:
+  sqlserver_data:        # Volume được Docker quản lý, dữ liệu bền vững
+    driver: local

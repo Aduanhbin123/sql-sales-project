@@ -1,0 +1,23 @@
+# requirements.txt
+# Các thư viện Python cần cài đặt
+# Chạy: pip install -r requirements.txt
+
+# Kết nối SQL Server
+pyodbc==5.1.0           # Driver ODBC để kết nối SQL Server
+sqlalchemy==2.0.25      # ORM và engine kết nối database
+
+# Xử lý dữ liệu
+pandas==2.2.0           # Thao tác với dữ liệu dạng bảng (DataFrame)
+numpy==1.26.3           # Tính toán số học, mảng đa chiều
+
+# Trực quan hóa dữ liệu
+matplotlib==3.8.2       # Vẽ biểu đồ cơ bản
+seaborn==0.13.2         # Biểu đồ thống kê đẹp hơn matplotlib
+plotly==5.18.0          # Biểu đồ tương tác (interactive)
+
+# Machine Learning
+scikit-learn==1.4.0     # Mô hình ML: phân loại, dự đoán, clustering
+
+# Jupyter Notebook
+notebook==7.0.7         # Jupyter Notebook
+ipykernel==6.29.0       # Kernel Python cho Jupyter
